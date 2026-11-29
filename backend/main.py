@@ -13,7 +13,7 @@ from backend.routers.public import router as public_router
 from backend.routers.users import router as users_router
 from backend.routers.agrybalise import router as agrybalise_router
 
-app = FastAPI(title="AsCO2 API", version="26.8.20")
+app = FastAPI(title="AsCO2 API", version="26.8.24")
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = ROOT_DIR / "frontend"

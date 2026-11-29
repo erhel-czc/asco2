@@ -157,6 +157,39 @@ def create_association_report(
     return db_report
 
 
+@router.get("/{association_id}/reports/{report_id}", response_model=AssociationReportRead)
+def read_association_report(
+    association_id: int,
+    report_id: int,
+    current_user: User = Depends(get_current_user),
+    session: Session = Depends(get_db),
+):
+    """Endpoint to retrieve a single report (bilan) for one association membership."""
+    membership = session.exec(
+        select(AssociationMembership).where(
+            AssociationMembership.association_id == association_id,
+            AssociationMembership.user_id == current_user.id,
+        )
+    ).first()
+
+    if membership is None:
+        raise HTTPException(status_code=403, detail="Forbidden")
+
+    report = session.get(Report, report_id)
+
+    if report is None or report.association_id != association_id:
+        raise HTTPException(status_code=404, detail="Report not found")
+
+    return AssociationReportRead(
+        id=report.id,
+        report_title=report.report_title,
+        report_description=report.report_description,
+        food_carbon_footprint=report.food_carbon_footprint,
+        transport_carbon_footprint=report.transport_carbon_footprint,
+        stuff_carbon_footprint=report.stuff_carbon_footprint,
+    )
+
+
 @router.get("/{association_id}/reports", response_model=list[AssociationReportRead])
 def read_association_reports(
     association_id: int,

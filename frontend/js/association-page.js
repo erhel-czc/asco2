@@ -61,24 +61,6 @@ reportForm.addEventListener("submit", async (event) => {
     }
 });
 
-async function fetchMyAssociations() {
-    const response = await fetch(`${local_API_BASE}/associations/mine`, {
-        method: "GET",
-        credentials: "same-origin",
-    });
-
-    if (response.status === 401) {
-        window.location.href = "/login";
-        return null;
-    }
-
-    if (!response.ok) {
-        throw new Error("failed_to_load_associations");
-    }
-
-    return response.json();
-}
-
 async function fetchAssociationReports() {
     const response = await fetch(`${local_API_BASE}/associations/${associationId}/reports`, {
         method: "GET",
@@ -115,8 +97,9 @@ function renderReports(reports) {
     }
 
     reports.forEach((reportItem) => {
-        const tile = document.createElement("div");
+        const tile = document.createElement("a");
         tile.className = "association-tile";
+        tile.href = `/association/${associationId}/reports/${reportItem.id}`;
 
         const total = (
             reportItem.food_carbon_footprint
@@ -140,12 +123,21 @@ async function loadAssociationReportsPage() {
         return;
     }
 
-    const associations = await fetchMyAssociations();
+    const associationsResponse = await fetch(`${local_API_BASE}/associations/mine`, {
+        method: "GET",
+        credentials: "same-origin",
+    });
 
-    if (associations === null) {
+    if (associationsResponse.status === 401) {
+        window.location.href = "/login";
         return;
     }
 
+    if (!associationsResponse.ok) {
+        throw new Error("failed_to_load_associations");
+    }
+
+    const associations = await associationsResponse.json();
     const currentAssociation = associations.find((association) => association.id === associationId);
 
     if (!currentAssociation) {
@@ -156,13 +148,7 @@ async function loadAssociationReportsPage() {
     titleNode.textContent = `Association : ${currentAssociation.association_name}`;
     subtitleNode.textContent = "Retrouvez les bilans de cette association.";
 
-    const reports = await fetchAssociationReports();
-
-    if (reports === null) {
-        return;
-    }
-
-    renderReports(reports);
+    renderReports(await fetchAssociationReports());
 }
 
 loadAssociationReportsPage().catch(() => {

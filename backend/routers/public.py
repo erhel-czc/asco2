@@ -68,6 +68,21 @@ def read_association_reports_page(request: Request, association_id: int):
     )
 
 
+@router.get("/association/{association_id}/reports/{report_id}")
+def read_report_page(request: Request, association_id: int, report_id: int):
+    """Render the report detail page."""
+    return templates.TemplateResponse(
+        request,
+        "report_page.html",
+        {
+            "active_page": "dashboard",
+            "page_title": "Bilan - AsCO₂",
+            "association_id": association_id,
+            "report_id": report_id,
+        },
+    )
+
+
 @router.get("/methodologie")
 def read_methodologie(request: Request):
     """Render the methodology page."""

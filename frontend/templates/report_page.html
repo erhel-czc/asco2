@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <main class="page">
+    <section class="card card--dashboard">
+      <div class="dashboard-header">
+        <div class="dashboard-header__text">
+          <h2 id="report-title">Bilan : </h2>
+          <p class="subtitle" id="report-subtitle">Détail du bilan carbone.</p>
+        </div>
+      </div>
+      <p id="report-status" class="login-footer-text" style="text-align:left; margin:0 0 0.5rem;">Chargement…</p>
+
+      <div class="report-tabs" role="tablist">
+        <button class="report-tab" data-tab="global" role="tab" aria-selected="true">Bilan</button>
+        <button class="report-tab" data-tab="nourriture" role="tab" aria-selected="false">Nourriture</button>
+        <button class="report-tab" data-tab="transport" role="tab" aria-selected="false">Transport</button>
+        <button class="report-tab" data-tab="biens" role="tab" aria-selected="false">Biens</button>
+        <button class="report-tab" data-tab="autres" role="tab" aria-selected="false">Autres</button>
+      </div>
+
+      <div class="report-panels">
+        <div class="report-panel" data-panel="global"></div>
+        <div class="report-panel" data-panel="nourriture" hidden></div>
+        <div class="report-panel" data-panel="transport" hidden></div>
+        <div class="report-panel" data-panel="biens" hidden></div>
+        <div class="report-panel" data-panel="autres" hidden></div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/report-page.js" defer></script>
+{% endblock %}
