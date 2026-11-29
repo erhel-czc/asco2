@@ -1,221 +1,140 @@
 .card--dashboard {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  text-align: left;
+  width: min(100%, 72rem);
 }
 
 .dashboard-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
   flex-wrap: wrap;
+  gap: 1rem;
   margin-bottom: 1.5rem;
-}
-
-.dashboard-header__text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
 
   h2 {
-    font-size: clamp(1.4rem, 4vw, 2rem);
-    color: $color-text;
-    letter-spacing: 0.04em;
-  }
-
-  .subtitle {
-    font-size: 0.9rem;
-    color: rgba($color-white, 0.7);
-    margin: 0;
-    max-width: none;
+    margin-bottom: 0.25rem;
   }
 }
 
 .associations-grid {
-  flex: 1;
-  overflow-y: auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  grid-auto-rows: min(30%, 30vh);
-  align-content: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1rem;
-  padding-right: 0.25rem;
-
-  scrollbar-width: thin;
-  scrollbar-color: rgba($color-primary, 0.4) transparent;
-
-  &::-webkit-scrollbar {
-    width: 5px;
-  }
-  &::-webkit-scrollbar-thumb {
-    background: rgba($color-primary, 0.4);
-    border-radius: 4px;
-  }
 }
 
 .association-tile {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid rgba($color-primary, 0.35);
-  border-radius: 0.75rem;
-  background: rgba($color-bg-dark-2, 0.5);
-  transition: border-color 0.2s ease, background 0.2s ease;
-  cursor: pointer;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid $color-border;
+  color: $color-text;
+  overflow-wrap: anywhere;
   text-decoration: none;
 
   &:hover {
-    border-color: rgba($color-primary, 0.7);
-    background: rgba($color-bg-dark-2, 0.75);
+    border-color: $color-primary;
+    color: $color-text;
+    background: $color-background;
   }
 
   &__name {
-    font-size: 1rem;
-    font-weight: 600;
-    color: $color-text;
+    color: $color-primary;
+    font-weight: 700;
+    text-decoration: underline;
   }
 
-  &__description {
-    font-size: 0.85rem;
-    color: rgba($color-white, 0.8);
-    line-height: 1.4;
-    flex: 1;
-  }
-
-  &__role {
-    font-size: 0.75rem;
-    color: rgba($color-white, 0.5);
-    margin-top: 0.25rem;
+  &__description, &__role {
+    color: $color-muted;
+    font-size: 0.9rem;
   }
 }
 
 .dashboard-empty {
   grid-column: 1 / -1;
-  text-align: center;
-  color: rgba($color-white, 0.5);
-  font-size: 0.9rem;
-  padding: 2rem 0;
+  color: $color-muted;
+}
+
+.report-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid $color-border;
+}
+
+.report-tab {
+  padding: 0.65rem 0.8rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: $color-muted;
+  background: transparent;
+
+  &:hover, &[aria-selected="true"] {
+    color: $color-primary;
+    border-bottom-color: $color-primary;
+  }
+}
+
+.report-panel ul {
+  padding-left: 1.5rem;
 }
 
 .modal {
-  width: min(92vw, 560px);
+  width: min(92vw, 35rem);
+  max-height: 90vh;
   margin: auto;
   padding: 0;
-  border: 1px solid rgba($color-primary, 0.55);
-  border-radius: 1rem;
+  border: 1px solid $color-border;
   color: $color-text;
-  background: $color-bg-dark-1;
-  box-shadow: 0 1rem 4rem rgba(#000, 0.45);
+  background: $color-surface;
 
   &::backdrop {
-    background: rgba(#07151b, 0.75);
-    backdrop-filter: blur(3px);
+    background: rgba(0, 0, 0, 0.5);
   }
 
   &__content {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.5rem;
     padding: 1.5rem;
   }
 
   h2 {
-    margin-bottom: 0.15rem;
-    color: $color-text;
-  }
-
-  &__description {
-    margin-bottom: 0.75rem;
-    color: rgba($color-white, 0.7);
-    font-size: 0.9rem;
+    padding-right: 2rem;
   }
 
   &__close {
     position: absolute;
     top: 0.75rem;
-    right: 1rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
     border: 0;
-    color: rgba($color-white, 0.75);
+    color: $color-text;
     background: transparent;
     font-size: 1.75rem;
-    cursor: pointer;
   }
 
-  label {
-    margin-top: 0.35rem;
-    color: rgba($color-white, 0.85);
-    font-size: 0.85rem;
-  }
-
-  input,
-  textarea {
-    width: 100%;
-    padding: 0.7rem 0.75rem;
-    border: 1px solid rgba($color-primary, 0.4);
-    border-radius: 0.5rem;
-    color: $color-white;
-    background: rgba($color-bg-dark-2, 0.8);
-    font: inherit;
-
-    &:focus {
-      outline: 2px solid rgba($color-primary, 0.7);
-      outline-offset: 1px;
-    }
-  }
-
-  textarea {
-    resize: vertical;
-  }
-
-  &__fields {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-
-    > div {
-      display: flex;
-      flex-direction: column;
-    }
-
-    @media (max-width: 600px) {
-      grid-template-columns: 1fr;
-    }
+  &__description {
+    color: $color-muted;
   }
 
   &__error {
     margin: 0;
-    color: $color-warm;
-    font-size: 0.85rem;
+    color: $color-error;
+  }
 
-    &:empty {
-      display: none;
-    }
+  &__error:empty {
+    display: none;
   }
 
   &__actions {
     display: flex;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 1rem;
-  }
-}
-
-.btn-cancel {
-  border: none;
-  background: transparent;
-  color: rgba($color-white, 0.7);
-  font-size: 0.85rem;
-  font-weight: 500;
-  padding: 0.4rem 0.5rem;
-  cursor: pointer;
-  text-underline-offset: 2px;
-
-  &:hover {
-    color: $color-white;
   }
 }
