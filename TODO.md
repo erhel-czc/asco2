@@ -11,6 +11,7 @@
 - [x] Move `DATABASE_URL` to a `.env` file and document its usage.
 - [ ] [HIGH IMPACT] Implement API calls to retrieve emissions factors from external services.
 - [ ] Structure carbon footprint calculations into pure, testable functions.
+- [ ] Implement graph-based visualization for carbon footprint data.
 - [ ] Add emissions factor metadata (source, unit, version, date) to models and responses.
 - [ ] Complete the backend architecture documentation.
 - [ ] Add a feature to simulate and propose reductions in carbon footprint based on user actions.
@@ -28,6 +29,7 @@ The UI should be simple and user-friendly, allowing users to easily navigate thr
 - [ ] Implement a basic user interface for the associations and users endpoints.
     - [x] Implement a dashboard page to display the user's associations.
     - [x] If no user is logged in, redirect to the login page.
-    - [ ] Implement association creation feature
+    - [x] Implement association creation feature
     - [ ] Implement association deletion feature
     - [ ] Implement association update feature
+    - [x] Implement report creation feature
