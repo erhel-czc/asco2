@@ -53,7 +53,9 @@ asco2/
 - **Authorization:** association report reads and writes require the authenticated user to be a member of the association. Membership records also carry an `is_admin` role.
 - **Reports:** reports are scoped to an association rather than exposed through a standalone reports router:
   - `GET /associations/{association_id}/reports`
+  - `GET /associations/{association_id}/reports/{report_id}`
   - `POST /associations/{association_id}/reports`
+  Reads of individual reports verify association membership and ensure the report belongs to the requested association.
 - **Emission factors:** the Agribalyse 3.1 CSV is stored in `backend/data/`; the `agrybalise` router isolates CSV search and lookup behavior.
 - **Rendering and assets:** `public.py` renders templates, while `main.py` mounts the `frontend` directory at `/static`.
 - **Development refresh:** outside production, `GET /__dev/revision` returns a revision based on watched frontend and backend file modification times. The base template polls it and reloads the page when source files change.
@@ -71,8 +73,8 @@ asco2/
 ## Frontend
 
 - **Templates:** `frontend/templates/base.html` provides the shared navbar, footer, stylesheet, favicon, and scripts. Pages extend it through Jinja2 blocks.
-- **Pages:** public routes include `/`, `/login`, `/signup`, `/dashboard`, `/association/{association_id}`, and `/methodologie`.
-- **Browser behavior:** `dashboard.js` loads the authenticated user's associations and links each association to its reports page. `association-page.js` loads the association metadata and its reports, handling authentication and membership errors.
+- **Pages:** public routes include `/`, `/login`, `/signup`, `/dashboard`, `/association/{association_id}`, `/association/{association_id}/reports/{report_id}`, and `/methodologie`.
+- **Browser behavior:** `dashboard.js` loads the authenticated user's associations and links each association to its reports page. `association-page.js` loads the association metadata and its reports, linking each report to its detail page. `report-page.js` loads one membership-protected report and displays its stored category totals in tabs.
 - **Styles:** `style.scss` is the entry point; shared concerns live in `_variables.scss`, `_base.scss`, `_navbar.scss`, and `_footer.scss`, while page-specific styles use dedicated partials such as `_dashboard.scss` and `_home.scss`.
 
 ### Adding a page
